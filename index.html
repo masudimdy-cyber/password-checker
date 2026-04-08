@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Vérificateur</title>
+</head>
+
+<body style="text-align:center; font-family:Arial; margin-top:50px;">
+
+<h2>🔐 Vérificateur de mot de passe</h2>
+
+<input type="password" id="password" placeholder="Mot de passe" style="padding:10px;">
+<br><br>
+
+<button onclick="check()">Vérifier</button>
+
+<p id="result"></p>
+
+<script>
+function check() {
+    let p = document.getElementById("password").value;
+    let score = 0;
+
+    if (p.length >= 8) score++;
+    if (/[A-Z]/.test(p)) score++;
+    if (/[a-z]/.test(p)) score++;
+    if (/[0-9]/.test(p)) score++;
+    if (/[!@#$%^&*]/.test(p)) score++;
+
+    let res = "";
+
+    if (score <= 2) res = "🔴 FAIBLE";
+    else if (score <= 4) res = "🟠 MOYEN";
+    else res = "🟢 FORT";
+
+    document.getElementById("result").innerHTML =
+        "Score: " + score + "/5<br>" + res;
+}
+</script>
+
+</body>
+</html>
